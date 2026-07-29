@@ -1,0 +1,23 @@
+class Solution:
+    def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:
+        final=[]
+        candidates.sort()
+        def back(index,cur,tot):
+            if tot==target:
+                final.append(sorted(cur[:]))
+                return
+
+            if index>=len(candidates) or tot>target:
+                return
+         
+            back(index+1,cur+[candidates[index]],tot+candidates[index])
+            next_index=index+1
+            while next_index<len(candidates) and candidates[next_index]==candidates[index]:
+                next_index +=1
+            
+            back(next_index,cur,tot)
+
+            return
+        back(0,[],0)
+
+        return final
