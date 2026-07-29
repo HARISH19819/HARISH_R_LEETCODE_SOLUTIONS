@@ -1,0 +1,16 @@
+class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        temp=set()
+        m=0
+        L=0
+
+        for R in range(len(s)):
+            while s[R] in temp:
+                temp.remove(s[L])
+                L+=1
+            
+            temp.add(s[R])
+            
+            m=max(m,R-L+1)
+
+        return m
