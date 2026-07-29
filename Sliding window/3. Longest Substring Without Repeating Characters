@@ -8,7 +8,6 @@ class Solution:
             while s[R] in temp:
                 temp.remove(s[L])
                 L+=1
-            
             temp.add(s[R])
             
             m=max(m,R-L+1)
