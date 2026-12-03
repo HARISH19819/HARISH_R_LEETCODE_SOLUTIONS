@@ -1,0 +1,22 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def maxDepth(self, root: TreeNode | None) -> int:
+        
+        def height(top):
+            if top==None:
+                return 1
+
+            l=height(top.left)+1
+            r=height(top.right)+1
+
+            return max(l,r)
+
+        return height(root)-1
+
+
+        
