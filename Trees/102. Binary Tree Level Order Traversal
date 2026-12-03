@@ -1,0 +1,31 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def levelOrder(self, root: TreeNode | None) -> list[list[int]]:
+        
+        from collections import deque
+        final=[]
+        queue=deque()
+        if root!=None:
+            queue.append(root)
+        else:
+            return final
+        while queue:
+            num=len(queue)
+            temp=[]
+            for i in range(num):
+                current=queue.popleft()
+                temp.append(current.val)
+                if current.left!=None:
+                    queue.append(current.left)
+                if current.right!=None:
+                    queue.append(current.right)
+
+            final.append(temp)
+
+        return final
+
