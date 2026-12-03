@@ -1,0 +1,36 @@
+class Solution:
+    def maxAreaOfIsland(self, grid: list[list[int]]) -> int:
+        ans=0
+        from collections import deque
+
+        visited=set()
+
+        n=len(grid)
+        m=len(grid[0])
+        
+        def bfs(x,y):
+            queue=deque()
+            queue.append((x,y))
+            visited.add((x,y))
+            count=1
+            moves=[(0,1),(0,-1),(1,0),(-1,0)]
+            while queue:
+                xi,yi=queue.popleft()
+
+                for i,j in moves:
+                    nx,ny=xi+i,yi+j
+                    if nx>=0 and nx<n and ny>=0 and ny<m and (nx,ny) not in visited and grid[nx][ny]==1:
+                        count+=1
+                        queue.append((nx,ny))
+                        visited.add((nx,ny))
+
+
+            return count
+
+
+        for i in range(n):
+            for j in range(m):
+                if grid[i][j]==1 and (i,j) not in visited:
+                    ans=max(ans,bfs(i,j))
+
+        return ans
