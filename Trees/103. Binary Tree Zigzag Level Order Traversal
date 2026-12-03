@@ -1,0 +1,39 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def zigzagLevelOrder(self, root: TreeNode | None) -> list[list[int]]:
+        
+        from collections import deque
+
+        queue=deque()
+
+        final=[]
+
+        if root!=None:
+            queue.append(root)
+        else:
+            return final
+        flag=False
+        while queue:
+            num=len(queue)
+            temp=[]
+            for i in range(num):
+            
+                current=queue.popleft()
+
+                temp.append(current.val)
+
+                if current.left:
+                    queue.append(current.left)
+                if current.right:
+                    queue.append(current.right)
+            if flag:
+                temp.reverse()
+            final.append(temp)
+
+            flag=not flag
+        return final
