@@ -1,0 +1,35 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def averageOfLevels(self, root: TreeNode | None) -> list[float]:
+        
+        final=[]
+        def bfs():
+
+            queue=deque()
+        
+
+            if root:
+                queue.append(root)
+                
+            while queue:
+
+                count=len(queue)
+
+                temp=[]
+                for _ in range(count):
+                    current=queue.popleft()
+
+                    temp.append(current.val)
+                    if current.left:
+                        queue.append(current.left)
+                    if current.right:
+                        queue.append(current.right)
+                    
+                final.append(round(sum(temp)/len(temp),5))
+        bfs()
+        return final
