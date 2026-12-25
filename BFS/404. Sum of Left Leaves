@@ -1,0 +1,32 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    def sumOfLeftLeaves(self, root: TreeNode | None) -> int:
+        total=0
+
+        queue=deque()
+        if root:
+            queue.append([root,False])
+            if not (root.left or root.right):
+                return 0
+            
+
+        while queue:
+
+            count=len(queue)
+
+            for i in range(count):
+                current,is_left=queue.popleft()
+                if is_left and not current.left and not current.right:
+                    total+=current.val
+        
+                if current.left:
+                    queue.append([current.left,True])
+                if current.right:
+                    queue.append([current.right,False])
+
+        return total
