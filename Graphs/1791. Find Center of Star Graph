@@ -1,0 +1,14 @@
+class Solution:
+    def findCenter(self, edges: list[list[int]]) -> int:
+        num=set()
+
+        for i,j in edges:
+            if i not in num:
+                num.add(i)
+            else:
+                return i
+            if j not in num:
+                num.add(j)
+            else:
+                return j
+                
