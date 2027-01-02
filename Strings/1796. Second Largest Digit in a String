@@ -1,0 +1,19 @@
+class Solution:
+    def secondHighest(self, s: str) -> int:
+        first=-1
+        second=-1
+
+        for i in s:
+            if i.isdigit():
+                if first==-1:
+                    first=int(i)
+                
+                elif int(i)>first:
+                    second=first
+                    first=int(i)
+                    
+                elif int(i)<first and second<int(i):
+                    second=int(i)
+
+
+        return second
